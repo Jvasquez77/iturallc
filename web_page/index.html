@@ -626,29 +626,15 @@
             <span class="form-error" id="form-message-error" aria-live="polite"></span>
           </div>
 
-          <!-- CAPTCHA simple: desliza hasta 100 para verificar que no eres un robot -->
-          <div class="form-group form-captcha">
-            <label for="form-captcha" class="form-label">
+          <!-- Verificación: Cloudflare Turnstile. main.js dibuja el widget aquí cuando el
+               formulario se acerca a la pantalla; Formspree comprueba el token
+               (cf-turnstile-response) con la clave secreta. README → «Formulario». -->
+          <div class="form-group form-turnstile">
+            <span class="form-label" id="form-turnstile-label">
               Verificación <span aria-hidden="true">*</span>
-            </label>
-            <p class="form-captcha__hint" id="form-captcha-hint">Desliza el control hasta 100 para verificar que no eres un bot.</p>
-            <div class="form-captcha__control">
-              <input
-                type="range"
-                id="form-captcha"
-                name="captchaSlider"
-                min="0"
-                max="100"
-                step="1"
-                value="0"
-                class="form-captcha__range"
-                required
-                aria-required="true"
-                aria-describedby="form-captcha-hint form-captcha-value form-captcha-error"
-              >
-              <span class="form-captcha__value" id="form-captcha-value">0%</span>
-            </div>
-            <span class="form-error" id="form-captcha-error" aria-live="polite"></span>
+            </span>
+            <div class="form-turnstile__widget" id="js-turnstile" role="group" aria-labelledby="form-turnstile-label"></div>
+            <span class="form-error" id="form-turnstile-error" aria-live="polite"></span>
           </div>
 
           <!-- Submit -->

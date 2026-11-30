@@ -24,6 +24,10 @@ const CONFIG = {
   formSubject:      'Nuevo contacto web · iTura studio',
   contactEmail:     'info@itura.studio',
 
+  /* Cloudflare Turnstile · widget «iTura studio · Contacto» (clave pública).
+     La clave secreta va solo en Formspree, nunca en este archivo. */
+  turnstileSiteKey: '0x4AAAAAAGaDkNj20PWUyKmC',
+
   /* EmailJS (alternativa) */
   emailServiceId:   null,
   emailTemplateId:  null,
@@ -287,6 +291,72 @@ function initProjectCarousel() {
 }
 
 /* ─────────────────────────────────────────────────────────────
+   VERIFICACIÓN — Cloudflare Turnstile
+   El script de Cloudflare se carga cuando el formulario se acerca a
+   la pantalla (o al tocarlo), así no pesa en la carga de la página.
+   ───────────────────────────────────────────────────────────── */
+const TURNSTILE_SRC =
+  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+
+const turnstileWidget = {
+  widgetId: null,
+  errorEl:  null,
+  failed:   false,   /* el widget dio error (dominio no permitido, bloqueado, sin red…) */
+
+  /* Token vigente o '' (caduca a los 5 min y sirve para un solo envío) */
+  token() {
+    return (this.widgetId !== null && window.turnstile?.getResponse(this.widgetId)) || '';
+  },
+  reset() {
+    if (this.widgetId !== null) window.turnstile?.reset(this.widgetId);
+  },
+  ready() {
+    return this.widgetId !== null;
+  },
+};
+
+function initTurnstile(form) {
+  const container = $('#js-turnstile');
+  if (!container || !CONFIG.turnstileSiteKey) return;
+  turnstileWidget.errorEl = $('#form-turnstile-error');
+
+  window.onTurnstileLoad = () => {
+    turnstileWidget.widgetId = window.turnstile.render(container, {
+      sitekey:  CONFIG.turnstileSiteKey,
+      action:   'contacto',
+      theme:    'dark',
+      language: 'es',
+      size:     'flexible',
+      callback: () => {
+        turnstileWidget.failed = false;
+        if (turnstileWidget.errorEl) turnstileWidget.errorEl.textContent = '';
+      },
+      'error-callback': code => {
+        turnstileWidget.failed = true;
+        console.warn('[Turnstile] Error', code);
+      },
+    });
+  };
+
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const script = document.createElement('script');
+    script.src = TURNSTILE_SRC;
+    script.async = true;
+    document.head.appendChild(script);
+  };
+
+  form.addEventListener('focusin', load, { once: true });
+  if (!('IntersectionObserver' in window)) { load(); return; }
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { observer.disconnect(); load(); }
+  }, { rootMargin: '800px 0px' });
+  observer.observe(form);
+}
+
+/* ─────────────────────────────────────────────────────────────
    FORMULARIO DE CONTACTO
    ───────────────────────────────────────────────────────────── */
 function initContactForm() {
@@ -295,19 +365,8 @@ function initContactForm() {
 
   const submitBtn = $('#js-form-submit');
   const statusEl  = $('#js-form-status');
-  const captchaRange = document.getElementById('form-captcha');
-  const captchaValue = document.getElementById('form-captcha-value');
-  const captchaWrap  = form.querySelector('.form-captcha');
 
-  function updateCaptchaState() {
-    if (!captchaRange || !captchaValue) return;
-    const value = Number(captchaRange.value || 0);
-    captchaValue.textContent = `${value}%`;
-    captchaWrap?.classList.toggle('is-verified', value === 100);
-  }
-
-  updateCaptchaState();
-  captchaRange?.addEventListener('input', updateCaptchaState);
+  initTurnstile(form);
 
   /* Mensaje de estado; con mailtoHref añade el correo como enlace */
   function setStatus(type, message, mailtoHref) {
@@ -334,8 +393,6 @@ function initContactForm() {
       return (digits.length >= 7 && digits.length <= 15)
         ? '' : 'Ingresa un número telefónico válido.';
     },
-    'form-captcha': v => (Number(v) === 100
-      ? '' : 'Desliza hasta 100 para verificar que no eres un bot.'),
     'form-subject': v => (v.trim().length >= 3 ? '' : 'El asunto es requerido.'),
     'form-message': v => (v.trim().length >= 10
                            ? '' : 'El mensaje debe tener al menos 10 caracteres.'),
@@ -377,18 +434,35 @@ function initContactForm() {
       return;
     }
 
+    const formData = new FormData(form);
+
+    /* Verificación: sin token de Turnstile no se envía */
+    if (CONFIG.turnstileSiteKey) {
+      const token = turnstileWidget.token();
+      if (!turnstileWidget.ready() || (turnstileWidget.failed && !token)) {
+        /* La verificación no cargó o falló: queda el correo directo con los datos escritos */
+        setStatus('error',
+          'No pudimos completar la verificación de seguridad. Recarga la página o escríbenos a',
+          buildMailto(formData));
+        return;
+      }
+      if (!token) {
+        if (turnstileWidget.errorEl) turnstileWidget.errorEl.textContent = 'Completa la verificación de seguridad.';
+        $('#js-turnstile')?.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        return;
+      }
+      formData.set('cf-turnstile-response', token);
+    }
+
     /* UI: loading */
     submitBtn.classList.add('is-loading');
     submitBtn.disabled = true;
     setStatus('');
 
-    const formData = new FormData(form);
-
     try {
       await sendFormData(formData);
       setStatus('success', 'Mensaje enviado. Te respondemos en menos de 48 h.');
       form.reset();
-      updateCaptchaState();
     } catch (err) {
       if (err?.code === 'ENOSERVICE') {
         /* Formulario sin activar: los datos quedan escritos y el enlace los lleva al correo */
@@ -404,6 +478,7 @@ function initContactForm() {
     } finally {
       submitBtn.classList.remove('is-loading');
       submitBtn.disabled = false;
+      turnstileWidget.reset();   /* cada token sirve para un solo envío */
     }
   });
 }
