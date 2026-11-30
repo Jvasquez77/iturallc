@@ -1,0 +1,55 @@
+/* ══════════════════════════════════════════════════════════════
+   iTura studio — Component: Arquitecta principal
+   Foto oficial + nombre, cargo y presentación (travertino).
+   ══════════════════════════════════════════════════════════════ */
+
+.architect {
+  padding-block: var(--section-y);
+}
+
+.architect__grid {
+  row-gap: var(--sp-12);
+  align-items: center;
+}
+
+.architect__photo {
+  overflow: hidden;
+  max-width: 480px;
+}
+.architect__photo img {
+  width: 100%;
+  height: auto;
+}
+
+.architect__name {
+  font-size: clamp(2.5rem, 2rem + 2vw, var(--fs-h1));
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.architect__role {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.architect__bio {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: 48ch;
+  margin-top: var(--sp-8);
+}
+.architect__bio p:first-child {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--fg);
+}
+.architect__bio p + p { color: var(--fg-muted); }
+
+/* ── Escritorio ──────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .architect__photo { grid-column: 1 / span 5; max-width: none; }
+  .architect__text  { grid-column: 7 / -1; }
+}

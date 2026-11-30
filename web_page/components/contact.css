@@ -12,8 +12,8 @@
 
 /* ── Left: contact info ──────────────────────────────────────── */
 .contact__heading {
-  max-width: 12ch;
-  margin-bottom: var(--sp-6);
+  max-width: 13ch;
+  margin-bottom: var(--sp-8);
 }
 
 .contact__intro {

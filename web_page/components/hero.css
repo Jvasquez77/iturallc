@@ -1,51 +1,24 @@
 /* ══════════════════════════════════════════════════════════════
    iTura studio — Component: Hero Section
-   Móvil: foto arriba a sangre y texto debajo (manual, pág. 34).
-   Escritorio: texto en marfil a la izquierda, foto a la derecha.
+   Apertura tipográfica sobre carbón, como las piezas de redes.
+   No lleva foto propia: da paso directo a los proyectos, que son
+   el foco de la página.
    ══════════════════════════════════════════════════════════════ */
 
 .hero {
-  padding-block: var(--nav-h) var(--sp-16);
+  padding-block: calc(var(--nav-h) + var(--sp-10)) var(--sp-12);
 }
 
 .hero__inner {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-10);
+  row-gap: var(--sp-8);
+  align-items: end;
 }
 
-/* ── Imagen: proyecto-01, mitad «Después» ────────────────────── */
-.hero__media {
-  order: -1;
-  margin-inline: calc(var(--page-margin) * -1);
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background-color: var(--color-travertino);
-  animation: heroCurtain 1.4s var(--ease-in-out) both;
-}
-.hero__media picture,
-.hero__media img {
-  width: 100%;
-  height: 100%;
-}
-.hero__media img {
-  object-fit: cover;
-  object-position: 50% 36%;
-  animation: heroSettle 2.4s var(--ease-out) both;
-}
-
-/* ── Texto ───────────────────────────────────────────────────── */
-.hero__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
+/* ── Titular ─────────────────────────────────────────────────── */
 .hero__label { animation: heroFadeUp 0.9s 0.2s var(--ease-out) both; }
 .hero__label::before { animation: squareIn 0.6s 0.35s var(--ease-out) both; }
 
 .hero__title {
-  margin-bottom: var(--sp-6);
   font-size: var(--fs-display);
   line-height: var(--lh-display);
   font-weight: var(--fw-light);
@@ -67,49 +40,48 @@
 .hero__line:nth-child(1) > span { animation-delay: 0.30s; }
 .hero__line:nth-child(2) > span { animation-delay: 0.42s; }
 
-.hero__statement {
-  max-width: 46ch;
-  margin-bottom: var(--sp-10);
-  color: var(--fg-muted);
-  animation: heroFadeUp 0.9s 0.6s var(--ease-out) both;
+/* Filete de latón que se dibuja bajo el titular */
+.hero__title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin-top: var(--sp-6);
+  background-color: var(--color-laton);
+  transform-origin: left;
+  animation: ruleIn 1s 0.7s var(--ease-out) both;
 }
 
-.hero__cta { animation: heroFadeUp 0.9s 0.75s var(--ease-out) both; }
+/* ── Texto y acciones ────────────────────────────────────────── */
+.hero__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-6);
+  animation: heroFadeUp 0.9s 0.6s var(--ease-out) both;
+}
+.hero__statement {
+  max-width: 34ch;
+  color: var(--fg-muted);
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-6) var(--sp-8);
+}
+.hero__link {
+  font-size: var(--fs-small);
+  color: var(--fg);
+}
 
 /* ── Escritorio ──────────────────────────────────────────────── */
 @media (min-width: 1024px) {
-  .hero {
-    display: flex;
-    align-items: center;
-    min-height: 100vh; /* fallback */
-    min-height: min(100svh, 960px);
-    padding-block: calc(var(--nav-h) + var(--sp-12)) var(--sp-16);
-  }
-
-  .hero__inner {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-    column-gap: var(--gutter);
-    align-items: center;
-  }
-
-  .hero__content { grid-column: 1 / span 6; grid-row: 1; }
-
-  .hero__media {
-    grid-column: 8 / span 5;
-    grid-row: 1;
-    margin-inline: 0;
-    aspect-ratio: 490 / 630;
-  }
-  .hero__media img { object-position: 50% 50%; }
-
-  /* Botón de contorno en escritorio (manual, pág. 33) */
-  .hero__cta                { background-color: transparent; color: var(--fg); }
-  .hero__cta::before        { background-color: var(--fg); }
-  .hero__cta:focus-visible  { color: var(--bg); }
-}
-@media (min-width: 1024px) and (hover: hover) {
-  .hero__cta:hover { color: var(--bg); }
+  .hero { padding-block: calc(var(--nav-h) + var(--sp-20)) var(--sp-16); }
+  .hero__title::after { margin-top: var(--sp-8); }
+  .hero__aside { gap: var(--sp-8); }
+  .hero__content { grid-column: 1 / span 8; }
+  .hero__aside   { grid-column: 9 / -1; padding-bottom: var(--sp-2); }
 }
 
 /* ── Keyframes ───────────────────────────────────────────────── */
@@ -121,15 +93,11 @@
   from { transform: translateY(110%); }
   to   { transform: none; }
 }
-@keyframes heroCurtain {
-  from { clip-path: inset(100% 0 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
-}
-@keyframes heroSettle {
-  from { transform: scale(1.14); }
-  to   { transform: none; }
-}
 @keyframes squareIn {
   from { transform: scale(0); }
+  to   { transform: none; }
+}
+@keyframes ruleIn {
+  from { transform: scaleX(0); }
   to   { transform: none; }
 }

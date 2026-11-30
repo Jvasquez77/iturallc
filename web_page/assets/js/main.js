@@ -33,6 +33,9 @@ const CONFIG = {
   apiEndpoint:      null,
 
   navScrollOffset:  80,
+
+  /* Proyectos: el filtro por categoría aparece a partir de este número */
+  projectFilterMin: 4,
 };
 
 /* ─────────────────────────────────────────────────────────────
@@ -225,6 +228,49 @@ function initScrollAnimations() {
   );
 
   elements.forEach(el => observer.observe(el));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   PROYECTOS — antes / después y filtro por categoría
+   ───────────────────────────────────────────────────────────── */
+function initCompare() {
+  $$('[data-compare]').forEach(media => {
+    const buttons = $$('.compare__btn', media);
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      media.dataset.state = btn.dataset.show;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    }));
+  });
+}
+
+function initProjectFilter() {
+  const filter   = $('#js-project-filter');
+  const projects = $$('#js-projects > .project');
+  if (!filter || projects.length < CONFIG.projectFilterMin) return;
+
+  const categories = [...new Set(projects.map(p => p.dataset.category).filter(Boolean))];
+  if (categories.length < 2) return;
+
+  const makeButton = (text, value) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'projects__filter-btn';
+    btn.dataset.filter = value;
+    btn.setAttribute('aria-pressed', String(value === ''));
+    btn.textContent = text;
+    return btn;
+  };
+
+  filter.replaceChildren(makeButton('Todos', ''), ...categories.map(c => makeButton(c, c)));
+  filter.hidden = false;
+
+  filter.addEventListener('click', e => {
+    const btn = e.target.closest('.projects__filter-btn');
+    if (!btn) return;
+    const value = btn.dataset.filter;
+    $$('.projects__filter-btn', filter).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    projects.forEach(p => { p.hidden = Boolean(value) && p.dataset.category !== value; });
+  });
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -457,6 +503,8 @@ function init() {
   initScrollSpy();
   initSmoothScroll();
   initScrollAnimations();
+  initCompare();
+  initProjectFilter();
   initContactForm();
 }
 

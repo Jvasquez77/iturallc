@@ -14,23 +14,39 @@ python3 -m http.server 8000
 Después abre <http://localhost:8000>. También se puede abrir `index.html` directamente, pero con el servidor
 el manifest y las rutas se comportan igual que en producción.
 
-## Estructura
+## Estructura de la página
+
+La línea gráfica sigue las piezas de lanzamiento en redes: fondos carbón, etiqueta en latón con contador
+(«01 / 06»), titulares Jost Light con un filete corto de latón y la franja de pórticos como cierre.
+
+| # | Sección | ID | Fondo |
+|---|---|---|---|
+| — | Hero (apertura tipográfica que da paso a los proyectos) | `#hero` | carbón |
+| 01 | Proyectos realizados (foco central) | `#portafolio` | carbón |
+| 02 | Sobre nosotros: texto del estudio, «lo que no cambia», visión y misión | `#sobre-mi` | marfil |
+| 03 | Arquitecta principal | `#arquitecta` | travertino |
+| 04 | Valores | `#valores` | carbón |
+| 05 | Cómo trabajamos | `#proceso` | marfil |
+| 06 | Habla sobre tu proyecto (formulario) | `#contacto` | carbón |
+
+## Estructura de archivos
 
 ```
 web_page/
 ├── index.html
 ├── manifest.webmanifest · robots.txt · sitemap.xml
-├── components/          nav · hero · portfolio · about · values · process · contact · footer (.css)
+├── components/          nav · hero · portfolio (proyectos) · about · architect · values · process · contact · footer (.css)
 └── assets/
-    ├── css/             variables.css (tokens de marca) · styles.css (base, temas, botones, animaciones)
-    ├── js/main.js       navegación, sección activa, animaciones, formulario y CONFIG
+    ├── css/             variables.css (tokens de marca) · styles.css (base, temas, cabecera de sección, botones, animaciones)
+    ├── js/main.js       navegación, sección activa, animaciones, antes/después, filtro, formulario y CONFIG
     └── images/
         ├── brand/       logos/ · favicon/ · iconos/ · patrones/ · og-image-1200x630.png
-        └── portfolio/   fotos reales en WebP + JPG, dos anchos cada una
+        ├── portfolio/   fotos de proyectos: proyecto-NN-slug-{antes|despues}[-ancho].{webp,jpg}
+        └── estudio/     foto oficial de la arquitecta
 ```
 
-Todas las rutas son relativas a `web_page/`. Los archivos de marca se copiaron desde `brand-web/` del kit;
-el sitio no apunta a ninguna carpeta exterior.
+Todas las rutas son relativas a `web_page/`. Los archivos de marca se copiaron desde `brand-web/` del kit y las
+fotos desde `publicacion-rebranding/proyectos/`; el sitio no apunta a ninguna carpeta exterior.
 
 ## Formulario (Formspree)
 
@@ -71,35 +87,45 @@ El manual de marca v4 escribe `iturastudio.com` (págs. 28, 29, 31, 33, 36, 40 y
 
 ## Imágenes
 
-- Solo fotos reales del sitio anterior. Nada de bancos de imágenes.
-- Cada foto se sirve con `<picture>`: WebP y JPG de respaldo, `srcset` con dos anchos, `width` y `height`
-  declarados y carga diferida salvo en el hero.
-- Recortes aplicados:
-  - **Hero**: mitad "Después" de `proyecto-01`, sin la etiqueta grabada en la foto.
-  - **Proyectos**: 6 px por lado para quitar las esquinas redondeadas que traían grabadas (la marca no usa esquinas redondeadas).
-  - **Retrato** de la fundadora: formato 4:5.
-- Las fotos originales miden unos 720 px de ancho. El manual pide hasta 2400 px: conviene sustituirlas por
+- Solo fotos reales del estudio. Nada de bancos de imágenes.
+- Cada foto se sirve con `<picture>`: WebP y JPG de respaldo, `srcset`, `width` y `height` declarados y
+  carga diferida salvo en el primer proyecto (el que se ve al abrir la página).
+- Las piezas de redes de `publicacion-rebranding/proyectos/` traen grabados el logo, el título, los iconos y
+  etiquetas redondeadas «Antes / Después». En la web se usa solo la fotografía, recortada sin esos elementos;
+  el título, las claves del proyecto y el conmutador «Antes / Después» los pone el propio sitio con su estilo.
+- Las fotos fuente miden entre 540 y 1254 px de ancho. El manual pide hasta 2400 px: conviene sustituirlas por
   versiones en alta resolución con el mismo nombre.
 
-### Añadir un proyecto (03, 04, conceptos)
+### Añadir un proyecto
 
-1. Copia la foto en `assets/images/portfolio/` y genera las variantes (en macOS, `cwebp` vía Homebrew):
+Cada proyecto es un bloque `<article class="project">` independiente dentro de `#js-projects`.
+
+1. **Fotos.** Necesitas un «después» y un «antes» con el mismo encuadre aproximado. Nómbralas
+   `proyecto-NN-slug-despues.jpg` y `proyecto-NN-slug-antes.jpg` (por ejemplo `proyecto-04-cocina-…`), cópialas en
+   `assets/images/portfolio/` y genera las variantes (en macOS, `cwebp` vía Homebrew):
    ```bash
-   cwebp -q 80 -m 6 -metadata none proyecto-XX.jpg -o proyecto-XX.webp
-   cwebp -q 80 -m 6 -metadata none -resize 400 0 proyecto-XX.jpg -o proyecto-XX-400.webp
-   sips --resampleWidth 400 proyecto-XX.jpg --out proyecto-XX-400.jpg
+   for f in proyecto-NN-slug-despues proyecto-NN-slug-antes; do
+     cwebp -q 80 -m 6 -metadata none "$f.jpg" -o "$f.webp"
+     cwebp -q 80 -m 6 -metadata none -resize 400 0 "$f.jpg" -o "$f-400.webp"
+     sips --resampleWidth 400 "$f.jpg" --out "$f-400.jpg"
+   done
    ```
-2. En `index.html`, duplica un bloque `<article class="project-card">` dentro de `.portfolio__grid`,
-   cambia las rutas, `width`/`height` (medidas reales de la foto), el número, el nombre, la ciudad,
-   la tipología, el año y el texto alternativo.
-3. Si hay más de dos tarjetas, revisa el escalonado de `.project-card:nth-child(2)` en `components/portfolio.css`.
+   Formato recomendado: vertical 3:4 para proyectos normales; apaisado para el destacado.
+2. **Bloque.** En `index.html`, copia el bloque de `PROYECTO 02` completo y cambia:
+   - `id="proyecto-NN"`, el número de `.project__index` y el `aria-label` del conmutador;
+   - `data-category` (por ejemplo `Interiorismo` o `Arquitectura`): alimenta el filtro;
+   - las rutas, `width`/`height` (medidas reales) y los dos textos alternativos (antes y después);
+   - título, tipo, descripción y la lista de claves (`.project__features`).
+3. **Destacado.** Para que un proyecto ocupe todo el ancho, añade `project--featured` a su `<article>`
+   (conviene uno solo). El orden en el HTML es el orden en pantalla.
+4. **Filtro.** Aparece solo cuando hay al menos `CONFIG.projectFilterMin` proyectos (hoy, 4) y dos categorías.
 
 No enlaces fotos que todavía no existen.
 
 ## Marca aplicada
 
 - Nombre siempre **iTura studio**. Nunca va en mayúsculas por CSS: el copyright no usa `text-transform`.
-- Logos: solo los SVG maestros. Horizontal carbón en la cabecera y wordmark marfil-latón en el pie.
+- Logos: solo los SVG maestros. Horizontal marfil en la cabecera (fondo carbón) y wordmark marfil-latón en el pie.
   La cabecera mide lo justo para respetar el área de protección (altura de la "x"), con 122 px de dibujo
   en móvil y 134 px en escritorio (mínimo: 120 px).
 - Color: `assets/css/variables.css` empieza con `brand-web/tokens/tokens.css` sin cambios.
@@ -107,21 +133,23 @@ No enlaces fotos que todavía no existen.
   Sin degradados ni sombras.
 - Tipografía: display 44–72 px Light, H2 32/40 Light, texto 17/28 Light, etiquetas 12 px Medium en mayúsculas con 0,3 em.
 - Retícula de 12 columnas, contenedor de 1200 px y separación de 24 px. Sin esquinas redondeadas
-  (también el tirador del captcha, que es un cuadrado de latón).
+  (tampoco en el conmutador «Antes / Después» ni en el tirador del captcha).
 - Patrón de pórticos: solo en la franja del pie (`portico-franja_laton.svg`).
 
 ## Animaciones
 
 Todas respetan `prefers-reduced-motion`: con movimiento reducido, el contenido aparece directamente.
 
-- Entrada del hero: la foto sube como una cortina y se asienta, el título sube línea a línea y el resto aparece en cascada.
-- Aparición al hacer scroll (`reveal`, `reveal-up`, `reveal-left`, `reveal-right`, las del sitio anterior),
+- Entrada del hero: el título sube línea a línea, el filete de latón se dibuja y el resto aparece en cascada.
+- Aparición al hacer scroll (`reveal`, `reveal-up`, `reveal-left`, `reveal-right`),
   además de `reveal-media` (cortina en fotos) y `reveal-wipe` (barrido de la franja de pórticos).
+- Proyectos: fundido entre «Después» y «Antes» y acercamiento suave de la foto al pasar el cursor.
 - Filetes de latón en los valores y conectores del proceso que se dibujan al aparecer.
 - Botones con relleno que sube desde la base, subrayado de latón en la navegación y sección activa marcada al hacer scroll.
 - Menú móvil: panel lateral con velo carbón al 50 % y enlaces escalonados.
 
-Si no hay JavaScript, nada queda oculto: las animaciones de aparición solo actúan cuando `<html>` tiene la clase `js`.
+Si no hay JavaScript, nada queda oculto: las animaciones de aparición solo actúan cuando `<html>` tiene la clase `js`,
+y cada proyecto muestra su «después» (el conmutador solo aparece con JavaScript).
 
 ## Publicación
 
@@ -133,7 +161,8 @@ Lighthouse no puede medirlas con el servidor local.
 - **Formspree**: envío de prueba con el formulario nuevo (`xqppoavv`) y desactivar el viejo `'mrevpogj'` (ver "Formulario").
 - **Manual de marca** (fuera del sitio): cambiar `iturastudio.com` por `itura.studio` en las págs. 28, 29, 31, 33, 36, 40 y 44.
 - **Usuario de Instagram** `@itura.studio` sin confirmar (enlace en contacto y en el menú móvil).
-- **Proyectos**: nombre, ciudad, tipología y año de 01 y 02 (en `index.html` están marcados con `data-pendiente`).
-  Los textos alternativos describen lo que se ve en la foto; falta añadirles nombre, ciudad y año.
-- **Más fotos**: proyectos 03, 04 y conceptos, y versiones en alta resolución de las actuales.
+- **Proyectos**: ciudad y año de los tres. Los dos baños se llaman igual en sus piezas («Baño principal»):
+  la frase descriptiva de cada uno sale de lo que se ve en la foto y conviene confirmarla.
+- **Fotos en alta resolución** de los proyectos y de la arquitecta.
+- **Presentación de la arquitecta**: los dos párrafos vienen del texto del sitio anterior, con el nombre actualizado.
 - **Textos del proceso**: las frases de cada paso son ejemplos de tono del manual (pág. 11); falta confirmarlas.

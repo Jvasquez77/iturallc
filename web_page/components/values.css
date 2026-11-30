@@ -6,7 +6,7 @@
   padding-block: var(--section-y);
 }
 
-.values__header { margin-bottom: var(--sp-16); }
+.values__title { margin-bottom: var(--sp-16); }
 
 .values__list {
   display: grid;

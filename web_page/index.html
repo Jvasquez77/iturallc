@@ -32,7 +32,9 @@
   <!-- ── Google Fonts: Jost 300 · 400 · 500 ────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Carga sin bloquear el primer render; con display=swap el texto aparece con la fuente de respaldo -->
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 
   <!-- ── CSS: Tokens → Global → Componentes ────────────────── -->
   <link rel="stylesheet" href="assets/css/variables.css">
@@ -41,13 +43,14 @@
   <link rel="stylesheet" href="components/hero.css">
   <link rel="stylesheet" href="components/portfolio.css">
   <link rel="stylesheet" href="components/about.css">
+  <link rel="stylesheet" href="components/architect.css">
   <link rel="stylesheet" href="components/values.css">
   <link rel="stylesheet" href="components/process.css">
   <link rel="stylesheet" href="components/contact.css">
   <link rel="stylesheet" href="components/footer.css">
 </head>
 
-<body>
+<body class="theme-dark">
 
 <a class="skip-link" href="#main-content">Saltar al contenido</a>
 
@@ -57,10 +60,10 @@
 <header class="nav" id="nav" role="banner">
   <nav class="nav__inner container" aria-label="Navegación principal">
 
-    <!-- Logo: SVG maestro horizontal, carbón sobre fondo claro -->
+    <!-- Logo: SVG maestro horizontal, marfil sobre fondo oscuro -->
     <a href="#hero" class="nav__brand">
       <img class="nav__logo"
-           src="assets/images/brand/logos/itura-studio_horizontal_carbon.svg"
+           src="assets/images/brand/logos/itura-studio_horizontal_marfil.svg"
            alt="iTura studio"
            width="150" height="66">
     </a>
@@ -108,11 +111,12 @@
 <main id="main-content">
 
   <!-- ════════════════════════════════════════════════════════════
-       1. HERO
+       1. HERO + PROYECTOS REALIZADOS (foco central)
+       La apertura es tipográfica y da paso directo a los proyectos.
        El nombre de marca va solo como SVG (logo de la cabecera).
        ════════════════════════════════════════════════════════════ -->
-  <section class="hero theme-light" id="hero" aria-labelledby="hero-title">
-    <div class="hero__inner container">
+  <section class="hero theme-dark" id="hero" aria-labelledby="hero-title">
+    <div class="hero__inner container grid">
 
       <div class="hero__content">
         <p class="label hero__label">Arquitectura · Interiorismo</p>
@@ -120,192 +124,315 @@
           <span class="hero__line"><span>Espacios que</span></span>
           <span class="hero__line"><span>permanecen</span></span>
         </h1>
-        <p class="hero__statement">Arquitectura e interiorismo de bajo impacto ambiental.</p>
-        <a href="#portafolio" class="btn btn--solid hero__cta">
-          <span class="btn__text">Ver proyectos</span>
-        </a>
       </div>
 
-      <!-- proyecto-01: recorte de la mitad «Después» (la foto original es un antes/después) -->
-      <figure class="hero__media">
-        <picture>
-          <source type="image/webp"
-                  srcset="assets/images/portfolio/proyecto-01-hero-360.webp 360w,
-                          assets/images/portfolio/proyecto-01-hero.webp 490w"
-                  sizes="(min-width: 1248px) 486px, (min-width: 1024px) 38vw, 100vw">
-          <img src="assets/images/portfolio/proyecto-01-hero.jpg"
-               srcset="assets/images/portfolio/proyecto-01-hero-360.jpg 360w,
-                       assets/images/portfolio/proyecto-01-hero.jpg 490w"
-               sizes="(min-width: 1248px) 486px, (min-width: 1024px) 38vw, 100vw"
-               width="490" height="630"
-               alt="Baño renovado por el estudio: revestimiento de piedra clara, espejo retroiluminado, nicho iluminado y lavabo negro sobre mueble de madera."
-               fetchpriority="high">
-        </picture>
-      </figure>
+      <div class="hero__aside">
+        <p class="hero__statement">Arquitectura e interiorismo de bajo impacto ambiental.</p>
+        <div class="hero__actions">
+          <a href="#portafolio" class="btn"><span class="btn__text">Ver proyectos</span></a>
+          <a href="#contacto" class="link hero__link">Habla sobre tu proyecto</a>
+        </div>
+      </div>
 
     </div>
   </section>
 
 
-  <!-- ════════════════════════════════════════════════════════════
-       2. PORTAFOLIO
-       Solo proyectos con foto real (proyecto-01 y proyecto-02).
-       PENDIENTE: nombre, ciudad, tipología y año de cada proyecto;
-       proyectos 03, 04 y conceptos cuando haya foto (ver README).
-       ════════════════════════════════════════════════════════════ -->
-  <section class="portfolio theme-dark" id="portafolio" aria-labelledby="portfolio-heading">
-    <div class="portfolio__inner container grid">
+  <section class="projects theme-dark" id="portafolio" aria-labelledby="portfolio-heading">
+    <div class="container">
 
-      <header class="portfolio__header">
-        <p class="label reveal-up">Portafolio</p>
-        <h2 class="section-title reveal-up" id="portfolio-heading">Proyectos seleccionados</h2>
-        <p class="portfolio__sub reveal-up">
-          Donde la técnica y el concepto convergen en espacios que duran.
-        </p>
-      </header>
+      <div class="section-head reveal-up">
+        <h2 class="label" id="portfolio-heading">Proyectos realizados</h2>
+        <span class="section-head__count" aria-hidden="true">01 / 06</span>
+      </div>
 
-      <div class="portfolio__grid">
+      <!-- Filtro por categoría: lo construye main.js a partir de data-category
+           cuando hay al menos CONFIG.projectFilterMin proyectos -->
+      <div class="projects__filter" id="js-project-filter" role="group" aria-label="Filtrar proyectos por categoría" hidden></div>
 
-        <!-- ╔══════════════════════════════╗
-             ║  PROYECTO 01                 ║
-             ╚══════════════════════════════╝ -->
-        <article class="project-card reveal" data-project="01">
-          <figure class="project-card__media reveal-media">
-            <picture>
+      <!-- ──────────────────────────────────────────────────────
+           PROYECTOS — un <article class="project"> por proyecto.
+           Para añadir uno: copia un bloque, cambia número, textos y
+           fotos (README.md → «Añadir un proyecto»).
+           project--featured: ocupa todo el ancho (uno por página).
+           ────────────────────────────────────────────────────── -->
+      <div class="projects__grid" id="js-projects">
+
+        <!-- PROYECTO 01 — Vivienda (destacado) -->
+        <article class="project project--featured reveal" id="proyecto-01" data-category="Arquitectura">
+          <div class="project__media compare reveal-media" data-compare data-state="after">
+            <picture class="compare__layer compare__layer--after">
               <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-01-400.webp 400w,
-                              assets/images/portfolio/proyecto-01.webp 710w"
-                      sizes="(min-width: 1248px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw">
-              <img class="project-card__img"
-                   src="assets/images/portfolio/proyecto-01.jpg"
-                   srcset="assets/images/portfolio/proyecto-01-400.jpg 400w,
-                           assets/images/portfolio/proyecto-01.jpg 710w"
-                   sizes="(min-width: 1248px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
-                   width="710" height="1268"
-                   alt="Proyecto 01, antes y después. Arriba, el baño original con azulejos verdes y mampara de vidrio estriado; abajo, el resultado con piedra clara, espejo retroiluminado y lavabo negro sobre mueble de madera."
+                      srcset="assets/images/portfolio/proyecto-01-vivienda-despues-800.webp 800w,
+                              assets/images/portfolio/proyecto-01-vivienda-despues.webp 1254w"
+                      sizes="(min-width: 1248px) 1200px, 100vw">
+              <img src="assets/images/portfolio/proyecto-01-vivienda-despues.jpg"
+                   srcset="assets/images/portfolio/proyecto-01-vivienda-despues-800.jpg 800w,
+                           assets/images/portfolio/proyecto-01-vivienda-despues.jpg 1254w"
+                   sizes="(min-width: 1248px) 1200px, 100vw"
+                   width="1254" height="472"
+                   alt="Después: la vivienda de noche, con fachada contemporánea, iluminación arquitectónica cálida, puerta de madera y jardín integrado."
+                   fetchpriority="high">
+            </picture>
+            <picture class="compare__layer compare__layer--before">
+              <source type="image/webp" srcset="assets/images/portfolio/proyecto-01-vivienda-antes.webp">
+              <img src="assets/images/portfolio/proyecto-01-vivienda-antes.jpg"
+                   width="604" height="261"
+                   alt="Antes: la vivienda tradicional, con fachada blanca, tejado de teja y acceso de adoquín."
                    loading="lazy" decoding="async">
             </picture>
-          </figure>
+            <div class="compare__switch" role="group" aria-label="Proyecto 01: ver antes o después">
+              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
+              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
+            </div>
+          </div>
 
-          <div class="project-card__meta">
-            <span class="project-card__index">01</span>
-            <div class="project-card__body">
-              <h3 class="project-card__title" data-pendiente="nombre">Nombre del proyecto</h3>
-              <p class="project-card__info">
-                <span data-pendiente="ciudad">Ciudad</span> ·
-                <span data-pendiente="tipologia">Tipología</span> ·
-                <span data-pendiente="ano">Año</span>
+          <div class="project__body">
+            <div class="project__heading">
+              <span class="project__index">01</span>
+              <div>
+                <h3 class="project__title">Una nueva identidad arquitectónica</h3>
+                <p class="project__type">Arquitectura · Remodelación de vivienda</p>
+              </div>
+            </div>
+            <div class="project__detail">
+              <p class="project__desc">
+                Transformamos una vivienda tradicional en un espacio moderno, elegante y funcional,
+                con una fachada contemporánea que realza su arquitectura y mejora la experiencia de habitarla.
               </p>
+              <ul class="project__features" aria-label="Claves del proyecto">
+                <li>Fachada moderna</li>
+                <li>Iluminación arquitectónica</li>
+                <li>Paisajismo integrado</li>
+              </ul>
             </div>
           </div>
         </article><!-- /PROYECTO 01 -->
 
 
-        <!-- ╔══════════════════════════════╗
-             ║  PROYECTO 02                 ║
-             ╚══════════════════════════════╝ -->
-        <article class="project-card reveal" data-project="02">
-          <figure class="project-card__media reveal-media">
-            <picture>
+        <!-- PROYECTO 02 — Baño principal -->
+        <article class="project reveal" id="proyecto-02" data-category="Interiorismo">
+          <div class="project__media compare reveal-media" data-compare data-state="after">
+            <picture class="compare__layer compare__layer--after">
               <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-02-400.webp 400w,
-                              assets/images/portfolio/proyecto-02.webp 714w"
-                      sizes="(min-width: 1248px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw">
-              <img class="project-card__img"
-                   src="assets/images/portfolio/proyecto-02.jpg"
-                   srcset="assets/images/portfolio/proyecto-02-400.jpg 400w,
-                           assets/images/portfolio/proyecto-02.jpg 714w"
-                   sizes="(min-width: 1248px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
-                   width="714" height="1268"
-                   alt="Proyecto 02, antes y después. Arriba, el baño original con azulejos azules y mampara de vidrio estriado; abajo, el resultado con revestimiento tipo travertino, luz perimetral, espejo redondo y ducha con mampara de vidrio."
+                      srcset="assets/images/portfolio/proyecto-02-bano-despues-400.webp 400w,
+                              assets/images/portfolio/proyecto-02-bano-despues.webp 540w"
+                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
+              <img src="assets/images/portfolio/proyecto-02-bano-despues.jpg"
+                   srcset="assets/images/portfolio/proyecto-02-bano-despues-400.jpg 400w,
+                           assets/images/portfolio/proyecto-02-bano-despues.jpg 540w"
+                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
+                   width="540" height="720"
+                   alt="Después: baño con revestimiento tipo travertino en gran formato, luz perimetral cálida, espejo redondo, lavabo negro sobre mueble de madera y ducha con mampara de vidrio."
                    loading="lazy" decoding="async">
             </picture>
-          </figure>
+            <picture class="compare__layer compare__layer--before">
+              <source type="image/webp"
+                      srcset="assets/images/portfolio/proyecto-02-bano-antes-400.webp 400w,
+                              assets/images/portfolio/proyecto-02-bano-antes.webp 540w"
+                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
+              <img src="assets/images/portfolio/proyecto-02-bano-antes.jpg"
+                   srcset="assets/images/portfolio/proyecto-02-bano-antes-400.jpg 400w,
+                           assets/images/portfolio/proyecto-02-bano-antes.jpg 540w"
+                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
+                   width="540" height="720"
+                   alt="Antes: el baño original, con azulejos azules, mampara de vidrio estriado con perfiles dorados y sanitarios celestes."
+                   loading="lazy" decoding="async">
+            </picture>
+            <div class="compare__switch" role="group" aria-label="Proyecto 02: ver antes o después">
+              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
+              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
+            </div>
+          </div>
 
-          <div class="project-card__meta">
-            <span class="project-card__index">02</span>
-            <div class="project-card__body">
-              <h3 class="project-card__title" data-pendiente="nombre">Nombre del proyecto</h3>
-              <p class="project-card__info">
-                <span data-pendiente="ciudad">Ciudad</span> ·
-                <span data-pendiente="tipologia">Tipología</span> ·
-                <span data-pendiente="ano">Año</span>
-              </p>
+          <div class="project__body">
+            <div class="project__heading">
+              <span class="project__index">02</span>
+              <div>
+                <h3 class="project__title">Baño principal</h3>
+                <p class="project__type">Interiorismo · Remodelación</p>
+              </div>
+            </div>
+            <div class="project__detail">
+              <p class="project__desc">Travertino en gran formato, luz perimetral y espejo circular.</p>
+              <ul class="project__features" aria-label="Claves del proyecto">
+                <li>Revestimiento en gran formato</li>
+                <li>Mobiliario personalizado</li>
+                <li>Ducha tipo rain shower</li>
+                <li>Iluminación cálida y funcional</li>
+                <li>Diseño moderno, limpio y atemporal</li>
+              </ul>
             </div>
           </div>
         </article><!-- /PROYECTO 02 -->
 
-      </div><!-- /portfolio__grid -->
+
+        <!-- PROYECTO 03 — Baño principal -->
+        <article class="project reveal" id="proyecto-03" data-category="Interiorismo">
+          <div class="project__media compare reveal-media" data-compare data-state="after">
+            <picture class="compare__layer compare__layer--after">
+              <source type="image/webp"
+                      srcset="assets/images/portfolio/proyecto-03-bano-despues-400.webp 400w,
+                              assets/images/portfolio/proyecto-03-bano-despues.webp 540w"
+                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
+              <img src="assets/images/portfolio/proyecto-03-bano-despues.jpg"
+                   srcset="assets/images/portfolio/proyecto-03-bano-despues-400.jpg 400w,
+                           assets/images/portfolio/proyecto-03-bano-despues.jpg 540w"
+                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
+                   width="540" height="720"
+                   alt="Después: baño en piedra clara de gran formato, espejo y nicho retroiluminados, lavabo negro sobre mueble de madera suspendido y ducha con mampara de vidrio."
+                   loading="lazy" decoding="async">
+            </picture>
+            <picture class="compare__layer compare__layer--before">
+              <source type="image/webp"
+                      srcset="assets/images/portfolio/proyecto-03-bano-antes-400.webp 400w,
+                              assets/images/portfolio/proyecto-03-bano-antes.webp 540w"
+                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
+              <img src="assets/images/portfolio/proyecto-03-bano-antes.jpg"
+                   srcset="assets/images/portfolio/proyecto-03-bano-antes-400.jpg 400w,
+                           assets/images/portfolio/proyecto-03-bano-antes.jpg 540w"
+                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
+                   width="540" height="720"
+                   alt="Antes: el baño original, con azulejos verdes y blancos, mampara de vidrio estriado verde y lavabo verde."
+                   loading="lazy" decoding="async">
+            </picture>
+            <div class="compare__switch" role="group" aria-label="Proyecto 03: ver antes o después">
+              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
+              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
+            </div>
+          </div>
+
+          <div class="project__body">
+            <div class="project__heading">
+              <span class="project__index">03</span>
+              <div>
+                <h3 class="project__title">Baño principal</h3>
+                <p class="project__type">Interiorismo · Remodelación</p>
+              </div>
+            </div>
+            <div class="project__detail">
+              <p class="project__desc">Piedra clara, espejo y nicho retroiluminados, mueble de madera suspendido.</p>
+              <ul class="project__features" aria-label="Claves del proyecto">
+                <li>Revestimiento en gran formato</li>
+                <li>Mobiliario personalizado</li>
+                <li>Ducha tipo rain shower</li>
+                <li>Iluminación cálida y funcional</li>
+                <li>Diseño moderno, limpio y atemporal</li>
+              </ul>
+            </div>
+          </div>
+        </article><!-- /PROYECTO 03 -->
+
+      </div><!-- /projects__grid -->
+
+      <div class="projects__cta reveal-up">
+        <p class="projects__cta-text">¿Tienes un espacio en mente?</p>
+        <a href="#contacto" class="btn"><span class="btn__text">Habla sobre tu proyecto</span></a>
+      </div>
+
     </div>
-  </section><!-- /PORTAFOLIO -->
+  </section><!-- /PROYECTOS -->
 
 
   <!-- ════════════════════════════════════════════════════════════
-       3. ESTUDIO (#sobre-mi)
-       Texto del estudio · fundadora · visión y misión
+       2. SOBRE NOSOTROS (#sobre-mi)
        ════════════════════════════════════════════════════════════ -->
   <section class="about theme-light" id="sobre-mi" aria-labelledby="about-heading">
+    <div class="container">
 
-    <div class="about__intro container grid">
-      <div class="about__head">
-        <p class="label reveal-up">Estudio</p>
-        <h2 class="section-title reveal-up" id="about-heading">Sobre nosotros</h2>
+      <div class="section-head reveal-up">
+        <p class="label">Estudio</p>
+        <span class="section-head__count" aria-hidden="true">02 / 06</span>
       </div>
-      <p class="about__lead lead reveal-up">
-        iTura studio es un estudio de arquitectura e interiorismo fundado con el
-        propósito de crear espacios que unan la precisión técnica con una estética
-        atemporal. Con una visión centrada en el mínimo impacto ambiental y el máximo
-        valor estético, el estudio opera desde la disciplina del detalle y la certeza
-        de que menos, hecho con extraordinaria calidad, siempre es más.
+
+      <div class="about__intro grid">
+        <h2 class="section-title about__title reveal-up" id="about-heading">Sobre nosotros</h2>
+        <p class="about__lead lead reveal-up">
+          iTura studio es un estudio de arquitectura e interiorismo fundado con el
+          propósito de crear espacios que unan la precisión técnica con una estética
+          atemporal. Con una visión centrada en el mínimo impacto ambiental y el máximo
+          valor estético, el estudio opera desde la disciplina del detalle y la certeza
+          de que menos, hecho con extraordinaria calidad, siempre es más.
+        </p>
+      </div>
+
+      <!-- Lo que no cambia (pieza 05 del carrusel de lanzamiento) -->
+      <p class="about__essence reveal-up">
+        <span>El rigor del detalle.</span>
+        <span>El respeto por los materiales.</span>
+        <span>Espacios pensados para durar.</span>
       </p>
+
+      <div class="about__purpose">
+        <div class="about__purpose-item reveal-up">
+          <h3 class="label about__purpose-title">Visión</h3>
+          <p class="about__purpose-text">
+            Ser un estudio de referencia en el diseño arquitectónico e interiorista,
+            reconocido por proyectos que trascienden tendencias y permanecen
+            relevantes a través del tiempo.
+          </p>
+        </div>
+        <div class="about__purpose-item reveal-up">
+          <h3 class="label about__purpose-title">Misión</h3>
+          <p class="about__purpose-text">
+            Diseñar espacios habitables de alto impacto y bajo impacto ambiental:
+            precisos, elegantes y construidos para durar.
+          </p>
+        </div>
+      </div>
+
     </div>
+  </section><!-- /SOBRE NOSOTROS -->
 
-    <div class="about__founder theme-warm">
-      <div class="about__founder-inner container grid">
 
-        <figure class="about__photo reveal-media">
+  <!-- ════════════════════════════════════════════════════════════
+       3. ARQUITECTA PRINCIPAL
+       ════════════════════════════════════════════════════════════ -->
+  <section class="architect theme-warm" id="arquitecta" data-nav-target="#sobre-mi" aria-labelledby="architect-heading">
+    <div class="container">
+
+      <div class="section-head reveal-up">
+        <p class="label">Arquitecta principal</p>
+        <span class="section-head__count" aria-hidden="true">03 / 06</span>
+      </div>
+
+      <div class="architect__grid grid">
+
+        <figure class="architect__photo reveal-media">
           <picture>
             <source type="image/webp"
-                    srcset="assets/images/portfolio/irlanda1-retrato-400.webp 400w,
-                            assets/images/portfolio/irlanda1-retrato.webp 608w"
+                    srcset="assets/images/estudio/arquitecta-irlanda-480.webp 480w,
+                            assets/images/estudio/arquitecta-irlanda.webp 920w"
                     sizes="(min-width: 1248px) 486px, (min-width: 1024px) 38vw, (min-width: 528px) 480px, 100vw">
-            <img src="assets/images/portfolio/irlanda1-retrato.jpg"
-                 srcset="assets/images/portfolio/irlanda1-retrato-400.jpg 400w,
-                         assets/images/portfolio/irlanda1-retrato.jpg 608w"
+            <img src="assets/images/estudio/arquitecta-irlanda.jpg"
+                 srcset="assets/images/estudio/arquitecta-irlanda-480.jpg 480w,
+                         assets/images/estudio/arquitecta-irlanda.jpg 920w"
                  sizes="(min-width: 1248px) 486px, (min-width: 1024px) 38vw, (min-width: 528px) 480px, 100vw"
-                 width="608" height="760"
-                 alt="Irlanda, fundadora de iTura studio, en el estudio junto a planos y maquetas de arquitectura."
+                 width="920" height="1150"
+                 alt="Irlanda, arquitecta principal y fundadora de iTura studio, en un mirador con la ciudad de fondo."
                  loading="lazy" decoding="async">
           </picture>
         </figure>
 
-        <div class="about__founder-text">
-          <p class="label reveal-up">Fundadora</p>
-          <h3 class="about__name reveal-up">Irlanda</h3>
-          <p class="about__role reveal-up">Arquitecta &amp; Diseñadora de Interiores</p>
-
-          <div class="about__purpose">
-            <div class="about__purpose-item reveal-up">
-              <h3 class="label about__purpose-title">Visión</h3>
-              <p class="about__purpose-text">
-                Ser un estudio de referencia en el diseño arquitectónico e interiorista,
-                reconocido por proyectos que trascienden tendencias y permanecen
-                relevantes a través del tiempo.
-              </p>
-            </div>
-            <div class="about__purpose-item reveal-up">
-              <h3 class="label about__purpose-title">Misión</h3>
-              <p class="about__purpose-text">
-                Diseñar espacios habitables de alto impacto y bajo impacto ambiental:
-                precisos, elegantes y construidos para durar.
-              </p>
-            </div>
+        <div class="architect__text">
+          <h2 class="section-title architect__name reveal-up" id="architect-heading">Irlanda</h2>
+          <p class="architect__role reveal-up">Fundadora · Arquitecta &amp; Diseñadora de Interiores</p>
+          <div class="architect__bio reveal-up">
+            <p>
+              Fundé iTura studio con una convicción: los espacios que habitamos deben ser
+              precisos, hermosos y respetuosos con el entorno.
+            </p>
+            <p>
+              Trabajo con clientes que valoran la calidad sobre la cantidad, que entienden
+              que el diseño de alto impacto no compromete el planeta y que buscan espacios
+              construidos para durar.
+            </p>
           </div>
         </div>
 
       </div>
     </div>
-  </section><!-- /ESTUDIO -->
+  </section><!-- /ARQUITECTA -->
 
 
   <!-- ════════════════════════════════════════════════════════════
@@ -314,10 +441,12 @@
   <section class="values theme-dark" id="valores" data-nav-target="#sobre-mi" aria-labelledby="values-heading">
     <div class="container">
 
-      <div class="values__header">
-        <p class="label reveal-up">Valores</p>
-        <h2 class="section-title reveal-up" id="values-heading">Menos, siempre es más.</h2>
+      <div class="section-head reveal-up">
+        <p class="label">Valores</p>
+        <span class="section-head__count" aria-hidden="true">04 / 06</span>
       </div>
+
+      <h2 class="section-title values__title reveal-up" id="values-heading">Menos, siempre es más.</h2>
 
       <ol class="values__list" role="list">
         <li class="value reveal-up">
@@ -347,16 +476,18 @@
 
 
   <!-- ════════════════════════════════════════════════════════════
-       5. PROCESO
+       5. CÓMO TRABAJAMOS (proceso sin cambios)
        Frases de cada paso: ejemplos de tono del manual (pág. 11)
        ════════════════════════════════════════════════════════════ -->
-  <section class="process theme-warm" id="proceso" aria-labelledby="process-heading">
+  <section class="process theme-light" id="proceso" aria-labelledby="process-heading">
     <div class="container">
 
-      <div class="process__header">
-        <p class="label reveal-up">Proceso</p>
-        <h2 class="section-title reveal-up" id="process-heading">Cómo trabajamos</h2>
+      <div class="section-head reveal-up">
+        <p class="label">Proceso</p>
+        <span class="section-head__count" aria-hidden="true">05 / 06</span>
       </div>
+
+      <h2 class="section-title process__title reveal-up" id="process-heading">Cómo trabajamos</h2>
 
       <ol class="process__steps" role="list">
         <li class="step reveal-up">
@@ -384,17 +515,22 @@
 
 
   <!-- ════════════════════════════════════════════════════════════
-       6. CONTACTO + FORMULARIO
+       6. HABLA SOBRE TU PROYECTO (contacto + formulario)
        ════════════════════════════════════════════════════════════ -->
   <section class="contact theme-dark" id="contacto" aria-labelledby="contact-heading">
-    <div class="contact__inner container grid">
+    <div class="container">
+
+      <div class="section-head reveal-up">
+        <p class="label">Contacto</p>
+        <span class="section-head__count" aria-hidden="true">06 / 06</span>
+      </div>
+
+    <div class="contact__inner grid">
 
       <!-- Información de contacto -->
       <div class="contact__info">
-        <p class="label reveal-up">Contacto</p>
-
         <h2 class="section-title contact__heading reveal-up" id="contact-heading">
-          Hablemos de tu proyecto.
+          Habla sobre tu proyecto.
         </h2>
 
         <p class="contact__intro reveal-up">
@@ -422,8 +558,6 @@
           Respondemos en menos de 48 horas.
         </p>
       </div><!-- /info -->
-
-
       <!-- ──────────────────────────────────────────────────────
            FORMULARIO DE CONTACTO
            ──────────────────────────────────────────────────────
@@ -627,6 +761,7 @@
         </form>
       </div><!-- /contact__form-wrap -->
 
+    </div><!-- /contact__inner -->
     </div>
   </section><!-- /CONTACTO -->
 

@@ -3,12 +3,13 @@
    ══════════════════════════════════════════════════════════════ */
 
 .nav {
+  --focus: var(--color-laton);
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
   height: var(--nav-h);
   z-index: 900;
-  background-color: var(--color-marfil);
+  background-color: var(--color-carbon);
   border-bottom: 1px solid transparent;
   transition: border-color var(--t-base);
   /* Solo opacidad: un transform convertiría a .nav en el bloque
@@ -17,7 +18,7 @@
 }
 
 /* ── Scrolled state (added by JS) ────────────────────────────── */
-.nav.is-scrolled { border-color: var(--color-travertino); }
+.nav.is-scrolled { border-color: var(--color-grafito); }
 
 /* ── Inner layout ────────────────────────────────────────────── */
 .nav__inner {
@@ -28,7 +29,7 @@
 }
 
 /* ── Brand / Logo ────────────────────────────────────────────────
-   SVG maestro horizontal en carbón. El archivo trae 18 u de aire
+   SVG maestro horizontal en marfil (fondo oscuro). Trae 18 u de aire
    propio (5,36 % del ancho): se compensa para que el dibujo quede
    alineado al margen. Sin efectos al pasar el cursor. */
 .nav__brand {
@@ -51,9 +52,9 @@
   font-size: var(--fs-small);
   font-weight: var(--fw-regular);
   letter-spacing: 0.02em;
-  color: var(--color-carbon);
+  color: var(--color-marfil);
 }
-/* Filete de latón: detalle, el texto sigue en carbón */
+/* Filete de latón bajo el enlace activo o con cursor */
 .nav__link::after {
   content: '';
   position: absolute;
@@ -82,7 +83,7 @@
   width: 48px;
   height: 48px;
   margin-inline-end: -12px;   /* las líneas quedan alineadas al margen */
-  color: var(--color-carbon);
+  color: var(--color-marfil);
 }
 .nav__hamburger span {
   display: block;
@@ -131,6 +132,7 @@
   padding: var(--sp-12) var(--page-margin) var(--sp-10);
   overflow-y: auto;
   background-color: var(--color-carbon);
+  border-top: 1px solid var(--color-grafito);   /* separa el panel de la barra, ambos en carbón */
   color: var(--color-marfil);
   transform: translateX(100%);
   visibility: hidden;

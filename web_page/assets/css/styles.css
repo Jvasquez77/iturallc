@@ -145,6 +145,31 @@ h1, h2, h3, h4 {
   background-color: var(--color-laton);
 }
 
+/* ── Cabecera de sección ─────────────────────────────────────────
+   Igual que las piezas de redes: etiqueta a la izquierda y
+   contador «01 / 06» a la derecha, sobre un filete. */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-bottom: var(--sp-8);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 768px) {
+  .section-head { margin-bottom: var(--sp-12); }
+}
+.section-head .label { margin-bottom: 0; }
+.section-head__count {
+  flex: none;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-muted);
+}
+
 /* ── Titulares y texto ───────────────────────────────────────── */
 .section-title {
   font-size: var(--fs-h2);
@@ -152,6 +177,15 @@ h1, h2, h3, h4 {
   font-weight: var(--fw-light);
   letter-spacing: -0.005em;
   color: var(--fg);
+}
+/* Filete corto de latón bajo cada titular (piezas de redes) */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin-top: var(--sp-6);
+  background-color: var(--color-laton);
 }
 
 .lead {

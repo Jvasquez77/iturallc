@@ -5,10 +5,11 @@
    ══════════════════════════════════════════════════════════════ */
 
 .process {
+  --step-line: var(--color-piedra);   /* conectores visibles sobre marfil */
   padding-block: var(--section-y);
 }
 
-.process__header { margin-bottom: var(--sp-16); }
+.process__title { margin-bottom: var(--sp-16); }
 
 .process__steps {
   display: grid;
@@ -54,7 +55,7 @@
   inset-block: 64px calc(-1 * var(--sp-12) + 16px);
   inset-inline-start: 23.5px;
   width: 1px;
-  background-color: var(--line);
+  background-color: var(--step-line, var(--line));
   transform-origin: top;
   transition: transform 1.2s var(--ease-in-out) 0.3s;
 }
@@ -71,6 +72,7 @@
   }
   .step__icon { grid-row: auto; }
   .step__title { margin-top: calc(-1 * var(--sp-4)); }
+  .step__desc  { margin-top: calc(-1 * var(--sp-4)); }
 
   .step:not(:last-child)::after {
     inset-block: 23.5px auto;
