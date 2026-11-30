@@ -140,196 +140,113 @@
 
   <section class="projects theme-dark" id="portafolio" aria-labelledby="portfolio-heading">
     <div class="container">
-
       <div class="section-head reveal-up">
         <h2 class="label" id="portfolio-heading">Proyectos realizados</h2>
         <span class="section-head__count" aria-hidden="true">01 / 06</span>
       </div>
+    </div>
 
-      <!-- Filtro por categoría: lo construye main.js a partir de data-category
-           cuando hay al menos CONFIG.projectFilterMin proyectos -->
-      <div class="projects__filter" id="js-project-filter" role="group" aria-label="Filtrar proyectos por categoría" hidden></div>
+    <!-- ──────────────────────────────────────────────────────
+         PROYECTOS — cada proyecto es la pieza de presentación del
+         diseñador, tal cual (logo, antes y después, título y claves).
+         Para añadir uno: copia un <figure class="project"> y cambia
+         número, imagen y textos (README.md → «Añadir un proyecto»).
+         El orden en el HTML es el orden del carrusel.
+         ────────────────────────────────────────────────────── -->
+    <div class="projects__track" id="js-projects" tabindex="0" role="region"
+         aria-roledescription="carrusel" aria-label="Proyectos realizados. Desliza o usa las flechas para ver más.">
 
-      <!-- ──────────────────────────────────────────────────────
-           PROYECTOS — un <article class="project"> por proyecto.
-           Para añadir uno: copia un bloque, cambia número, textos y
-           fotos (README.md → «Añadir un proyecto»).
-           project--featured: ocupa todo el ancho (uno por página).
-           ────────────────────────────────────────────────────── -->
-      <div class="projects__grid" id="js-projects">
+      <!-- PROYECTO 01 — Vivienda -->
+      <figure class="project reveal-media" id="proyecto-01">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/portfolio/proyecto-01-vivienda-480.webp 480w,
+                          assets/images/portfolio/proyecto-01-vivienda-800.webp 800w,
+                          assets/images/portfolio/proyecto-01-vivienda.webp 1254w"
+                  sizes="(min-width: 1024px) 720px, 86vw">
+          <img src="assets/images/portfolio/proyecto-01-vivienda.jpg"
+               srcset="assets/images/portfolio/proyecto-01-vivienda-480.jpg 480w,
+                       assets/images/portfolio/proyecto-01-vivienda-800.jpg 800w,
+                       assets/images/portfolio/proyecto-01-vivienda.jpg 1254w"
+               sizes="(min-width: 1024px) 720px, 86vw"
+               width="1254" height="1254"
+               alt="Proyecto 01, antes y después: una nueva identidad arquitectónica. La vivienda, de noche, con fachada contemporánea, iluminación arquitectónica cálida, puerta de madera y jardín; abajo, la vivienda tradicional de antes, con fachada blanca y tejado de teja. Texto de la pieza: «Transformamos una vivienda tradicional en un espacio moderno, elegante y funcional, con una fachada contemporánea que realza su arquitectura y mejora la experiencia de habitarla». Claves: fachada moderna, iluminación arquitectónica y paisajismo integrado."
+               fetchpriority="high">
+        </picture>
+        <figcaption class="project__caption">
+          <span class="project__index">01</span>
+          <span>Vivienda · Una nueva identidad arquitectónica</span>
+        </figcaption>
+      </figure>
 
-        <!-- PROYECTO 01 — Vivienda (destacado) -->
-        <article class="project project--featured reveal" id="proyecto-01" data-category="Arquitectura">
-          <div class="project__media compare reveal-media" data-compare data-state="after">
-            <picture class="compare__layer compare__layer--after">
-              <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-01-vivienda-despues-800.webp 800w,
-                              assets/images/portfolio/proyecto-01-vivienda-despues.webp 1254w"
-                      sizes="(min-width: 1248px) 1200px, 100vw">
-              <img src="assets/images/portfolio/proyecto-01-vivienda-despues.jpg"
-                   srcset="assets/images/portfolio/proyecto-01-vivienda-despues-800.jpg 800w,
-                           assets/images/portfolio/proyecto-01-vivienda-despues.jpg 1254w"
-                   sizes="(min-width: 1248px) 1200px, 100vw"
-                   width="1254" height="472"
-                   alt="Después: la vivienda de noche, con fachada contemporánea, iluminación arquitectónica cálida, puerta de madera y jardín integrado."
-                   fetchpriority="high">
-            </picture>
-            <picture class="compare__layer compare__layer--before">
-              <source type="image/webp" srcset="assets/images/portfolio/proyecto-01-vivienda-antes.webp">
-              <img src="assets/images/portfolio/proyecto-01-vivienda-antes.jpg"
-                   width="604" height="261"
-                   alt="Antes: la vivienda tradicional, con fachada blanca, tejado de teja y acceso de adoquín."
-                   loading="lazy" decoding="async">
-            </picture>
-            <div class="compare__switch" role="group" aria-label="Proyecto 01: ver antes o después">
-              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
-              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
-            </div>
-          </div>
+      <!-- PROYECTO 02 — Baño principal -->
+      <figure class="project reveal-media" id="proyecto-02">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/portfolio/proyecto-02-bano-480.webp 480w,
+                          assets/images/portfolio/proyecto-02-bano-800.webp 800w,
+                          assets/images/portfolio/proyecto-02-bano.webp 1170w"
+                  sizes="(min-width: 1024px) 720px, 86vw">
+          <img src="assets/images/portfolio/proyecto-02-bano.jpg"
+               srcset="assets/images/portfolio/proyecto-02-bano-480.jpg 480w,
+                       assets/images/portfolio/proyecto-02-bano-800.jpg 800w,
+                       assets/images/portfolio/proyecto-02-bano.jpg 1170w"
+               sizes="(min-width: 1024px) 720px, 86vw"
+               width="1170" height="1280"
+               alt="Proyecto 02, remodelación del baño principal, antes y después. Antes: azulejos azules, mampara de vidrio estriado con perfiles dorados y sanitarios celestes. Después: revestimiento tipo travertino en gran formato, luz perimetral cálida, espejo redondo, lavabo negro sobre mueble de madera y ducha con mampara de vidrio. Claves: revestimiento en gran formato, mobiliario personalizado, ducha tipo rain shower, iluminación cálida y funcional, y diseño moderno, limpio y atemporal."
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="project__caption">
+          <span class="project__index">02</span>
+          <span>Remodelación · Baño principal</span>
+        </figcaption>
+      </figure>
 
-          <div class="project__body">
-            <div class="project__heading">
-              <span class="project__index">01</span>
-              <div>
-                <h3 class="project__title">Una nueva identidad arquitectónica</h3>
-                <p class="project__type">Arquitectura · Remodelación de vivienda</p>
-              </div>
-            </div>
-            <div class="project__detail">
-              <p class="project__desc">
-                Transformamos una vivienda tradicional en un espacio moderno, elegante y funcional,
-                con una fachada contemporánea que realza su arquitectura y mejora la experiencia de habitarla.
-              </p>
-              <ul class="project__features" aria-label="Claves del proyecto">
-                <li>Fachada moderna</li>
-                <li>Iluminación arquitectónica</li>
-                <li>Paisajismo integrado</li>
-              </ul>
-            </div>
-          </div>
-        </article><!-- /PROYECTO 01 -->
+      <!-- PROYECTO 03 — Baño principal -->
+      <figure class="project reveal-media" id="proyecto-03">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/images/portfolio/proyecto-03-bano-480.webp 480w,
+                          assets/images/portfolio/proyecto-03-bano-800.webp 800w,
+                          assets/images/portfolio/proyecto-03-bano.webp 1170w"
+                  sizes="(min-width: 1024px) 720px, 86vw">
+          <img src="assets/images/portfolio/proyecto-03-bano.jpg"
+               srcset="assets/images/portfolio/proyecto-03-bano-480.jpg 480w,
+                       assets/images/portfolio/proyecto-03-bano-800.jpg 800w,
+                       assets/images/portfolio/proyecto-03-bano.jpg 1170w"
+               sizes="(min-width: 1024px) 720px, 86vw"
+               width="1170" height="1280"
+               alt="Proyecto 03, remodelación del baño principal, antes y después. Antes: azulejos verdes y blancos, mampara de vidrio estriado verde y lavabo verde. Después: piedra clara en gran formato, espejo y nicho retroiluminados, lavabo negro sobre mueble de madera suspendido y ducha con mampara de vidrio. Claves: revestimiento en gran formato, mobiliario personalizado, ducha tipo rain shower, iluminación cálida y funcional, y diseño moderno, limpio y atemporal."
+               loading="lazy" decoding="async">
+        </picture>
+        <figcaption class="project__caption">
+          <span class="project__index">03</span>
+          <span>Remodelación · Baño principal</span>
+        </figcaption>
+      </figure>
 
+    </div><!-- /projects__track -->
 
-        <!-- PROYECTO 02 — Baño principal -->
-        <article class="project reveal" id="proyecto-02" data-category="Interiorismo">
-          <div class="project__media compare reveal-media" data-compare data-state="after">
-            <picture class="compare__layer compare__layer--after">
-              <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-02-bano-despues-400.webp 400w,
-                              assets/images/portfolio/proyecto-02-bano-despues.webp 540w"
-                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
-              <img src="assets/images/portfolio/proyecto-02-bano-despues.jpg"
-                   srcset="assets/images/portfolio/proyecto-02-bano-despues-400.jpg 400w,
-                           assets/images/portfolio/proyecto-02-bano-despues.jpg 540w"
-                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
-                   width="540" height="720"
-                   alt="Después: baño con revestimiento tipo travertino en gran formato, luz perimetral cálida, espejo redondo, lavabo negro sobre mueble de madera y ducha con mampara de vidrio."
-                   loading="lazy" decoding="async">
-            </picture>
-            <picture class="compare__layer compare__layer--before">
-              <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-02-bano-antes-400.webp 400w,
-                              assets/images/portfolio/proyecto-02-bano-antes.webp 540w"
-                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
-              <img src="assets/images/portfolio/proyecto-02-bano-antes.jpg"
-                   srcset="assets/images/portfolio/proyecto-02-bano-antes-400.jpg 400w,
-                           assets/images/portfolio/proyecto-02-bano-antes.jpg 540w"
-                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
-                   width="540" height="720"
-                   alt="Antes: el baño original, con azulejos azules, mampara de vidrio estriado con perfiles dorados y sanitarios celestes."
-                   loading="lazy" decoding="async">
-            </picture>
-            <div class="compare__switch" role="group" aria-label="Proyecto 02: ver antes o después">
-              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
-              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
-            </div>
-          </div>
-
-          <div class="project__body">
-            <div class="project__heading">
-              <span class="project__index">02</span>
-              <div>
-                <h3 class="project__title">Baño principal</h3>
-                <p class="project__type">Interiorismo · Remodelación</p>
-              </div>
-            </div>
-            <div class="project__detail">
-              <p class="project__desc">Travertino en gran formato, luz perimetral y espejo circular.</p>
-              <ul class="project__features" aria-label="Claves del proyecto">
-                <li>Revestimiento en gran formato</li>
-                <li>Mobiliario personalizado</li>
-                <li>Ducha tipo rain shower</li>
-                <li>Iluminación cálida y funcional</li>
-                <li>Diseño moderno, limpio y atemporal</li>
-              </ul>
-            </div>
-          </div>
-        </article><!-- /PROYECTO 02 -->
-
-
-        <!-- PROYECTO 03 — Baño principal -->
-        <article class="project reveal" id="proyecto-03" data-category="Interiorismo">
-          <div class="project__media compare reveal-media" data-compare data-state="after">
-            <picture class="compare__layer compare__layer--after">
-              <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-03-bano-despues-400.webp 400w,
-                              assets/images/portfolio/proyecto-03-bano-despues.webp 540w"
-                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
-              <img src="assets/images/portfolio/proyecto-03-bano-despues.jpg"
-                   srcset="assets/images/portfolio/proyecto-03-bano-despues-400.jpg 400w,
-                           assets/images/portfolio/proyecto-03-bano-despues.jpg 540w"
-                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
-                   width="540" height="720"
-                   alt="Después: baño en piedra clara de gran formato, espejo y nicho retroiluminados, lavabo negro sobre mueble de madera suspendido y ducha con mampara de vidrio."
-                   loading="lazy" decoding="async">
-            </picture>
-            <picture class="compare__layer compare__layer--before">
-              <source type="image/webp"
-                      srcset="assets/images/portfolio/proyecto-03-bano-antes-400.webp 400w,
-                              assets/images/portfolio/proyecto-03-bano-antes.webp 540w"
-                      sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw">
-              <img src="assets/images/portfolio/proyecto-03-bano-antes.jpg"
-                   srcset="assets/images/portfolio/proyecto-03-bano-antes-400.jpg 400w,
-                           assets/images/portfolio/proyecto-03-bano-antes.jpg 540w"
-                   sizes="(min-width: 1248px) 588px, (min-width: 768px) 46vw, 100vw"
-                   width="540" height="720"
-                   alt="Antes: el baño original, con azulejos verdes y blancos, mampara de vidrio estriado verde y lavabo verde."
-                   loading="lazy" decoding="async">
-            </picture>
-            <div class="compare__switch" role="group" aria-label="Proyecto 03: ver antes o después">
-              <button type="button" class="compare__btn" data-show="before" aria-pressed="false">Antes</button>
-              <button type="button" class="compare__btn" data-show="after" aria-pressed="true">Después</button>
-            </div>
-          </div>
-
-          <div class="project__body">
-            <div class="project__heading">
-              <span class="project__index">03</span>
-              <div>
-                <h3 class="project__title">Baño principal</h3>
-                <p class="project__type">Interiorismo · Remodelación</p>
-              </div>
-            </div>
-            <div class="project__detail">
-              <p class="project__desc">Piedra clara, espejo y nicho retroiluminados, mueble de madera suspendido.</p>
-              <ul class="project__features" aria-label="Claves del proyecto">
-                <li>Revestimiento en gran formato</li>
-                <li>Mobiliario personalizado</li>
-                <li>Ducha tipo rain shower</li>
-                <li>Iluminación cálida y funcional</li>
-                <li>Diseño moderno, limpio y atemporal</li>
-              </ul>
-            </div>
-          </div>
-        </article><!-- /PROYECTO 03 -->
-
-      </div><!-- /projects__grid -->
+    <div class="container">
+      <!-- Controles: solo con JavaScript; sin JS el carrusel se desliza igual -->
+      <div class="projects__controls">
+        <p class="projects__counter" aria-live="polite">
+          <span class="sr-only">Proyecto </span><span id="js-project-current">01</span> / <span id="js-project-total">03</span>
+        </p>
+        <div class="projects__arrows">
+          <button type="button" class="projects__arrow" id="js-project-prev" aria-controls="js-projects" aria-label="Proyecto anterior">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </button>
+          <button type="button" class="projects__arrow" id="js-project-next" aria-controls="js-projects" aria-label="Proyecto siguiente">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+          </button>
+        </div>
+      </div>
 
       <div class="projects__cta reveal-up">
         <p class="projects__cta-text">¿Tienes un espacio en mente?</p>
         <a href="#contacto" class="btn"><span class="btn__text">Habla sobre tu proyecto</span></a>
       </div>
-
     </div>
   </section><!-- /PROYECTOS -->
 

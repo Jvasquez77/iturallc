@@ -33,9 +33,6 @@ const CONFIG = {
   apiEndpoint:      null,
 
   navScrollOffset:  80,
-
-  /* Proyectos: el filtro por categoría aparece a partir de este número */
-  projectFilterMin: 4,
 };
 
 /* ─────────────────────────────────────────────────────────────
@@ -231,46 +228,62 @@ function initScrollAnimations() {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   PROYECTOS — antes / después y filtro por categoría
+   PROYECTOS — carrusel de piezas (flechas, contador, teclado)
    ───────────────────────────────────────────────────────────── */
-function initCompare() {
-  $$('[data-compare]').forEach(media => {
-    const buttons = $$('.compare__btn', media);
-    buttons.forEach(btn => btn.addEventListener('click', () => {
-      media.dataset.state = btn.dataset.show;
-      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    }));
-  });
-}
+function initProjectCarousel() {
+  const track = $('#js-projects');
+  if (!track) return;
 
-function initProjectFilter() {
-  const filter   = $('#js-project-filter');
-  const projects = $$('#js-projects > .project');
-  if (!filter || projects.length < CONFIG.projectFilterMin) return;
+  const slides   = $$('.project', track);
+  const controls = $('.projects__controls');
+  const prev     = $('#js-project-prev');
+  const next     = $('#js-project-next');
+  const current  = $('#js-project-current');
+  const total    = $('#js-project-total');
+  const pad = n => String(n).padStart(2, '0');
 
-  const categories = [...new Set(projects.map(p => p.dataset.category).filter(Boolean))];
-  if (categories.length < 2) return;
+  if (total) total.textContent = pad(slides.length);
 
-  const makeButton = (text, value) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'projects__filter-btn';
-    btn.dataset.filter = value;
-    btn.setAttribute('aria-pressed', String(value === ''));
-    btn.textContent = text;
-    return btn;
+  /* Pieza cuyo borde izquierdo está más cerca del inicio de la pista.
+     Al final de la pista la última no llega a alinearse: cuenta como activa. */
+  const activeIndex = () => {
+    if (track.scrollLeft >= track.scrollWidth - track.clientWidth - 1) return slides.length - 1;
+    const start = track.getBoundingClientRect().left +
+      (parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0);
+    let best = 0;
+    let bestDist = Infinity;
+    slides.forEach((slide, i) => {
+      const dist = Math.abs(slide.getBoundingClientRect().left - start);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    return best;
   };
 
-  filter.replaceChildren(makeButton('Todos', ''), ...categories.map(c => makeButton(c, c)));
-  filter.hidden = false;
+  const update = () => {
+    const overflow = track.scrollWidth - track.clientWidth;
+    if (controls) controls.hidden = overflow <= 1;   /* todo cabe: sin controles */
+    if (current) current.textContent = pad(activeIndex() + 1);
+    if (prev) prev.disabled = track.scrollLeft <= 1;
+    if (next) next.disabled = track.scrollLeft >= overflow - 1;
+  };
 
-  filter.addEventListener('click', e => {
-    const btn = e.target.closest('.projects__filter-btn');
-    if (!btn) return;
-    const value = btn.dataset.filter;
-    $$('.projects__filter-btn', filter).forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    projects.forEach(p => { p.hidden = Boolean(value) && p.dataset.category !== value; });
-  });
+  const go = step => {
+    const i = Math.min(slides.length - 1, Math.max(0, activeIndex() + step));
+    slides[i].scrollIntoView({
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      block: 'nearest',
+      inline: 'start',
+    });
+  };
+
+  prev?.addEventListener('click', () => go(-1));
+  next?.addEventListener('click', () => go(1));
+
+  let frame;
+  const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); };
+  track.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -503,8 +516,7 @@ function init() {
   initScrollSpy();
   initSmoothScroll();
   initScrollAnimations();
-  initCompare();
-  initProjectFilter();
+  initProjectCarousel();
   initContactForm();
 }
 

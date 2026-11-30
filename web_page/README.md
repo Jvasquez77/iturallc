@@ -88,39 +88,38 @@ El manual de marca v4 escribe `iturastudio.com` (págs. 28, 29, 31, 33, 36, 40 y
 ## Imágenes
 
 - Solo fotos reales del estudio. Nada de bancos de imágenes.
-- Cada foto se sirve con `<picture>`: WebP y JPG de respaldo, `srcset`, `width` y `height` declarados y
+- Cada imagen se sirve con `<picture>`: WebP y JPG de respaldo, `srcset`, `width` y `height` declarados y
   carga diferida salvo en el primer proyecto (el que se ve al abrir la página).
-- Las piezas de redes de `publicacion-rebranding/proyectos/` traen grabados el logo, el título, los iconos y
-  etiquetas redondeadas «Antes / Después». En la web se usa solo la fotografía, recortada sin esos elementos;
-  el título, las claves del proyecto y el conmutador «Antes / Después» los pone el propio sitio con su estilo.
-- Las fotos fuente miden entre 540 y 1254 px de ancho. El manual pide hasta 2400 px: conviene sustituirlas por
-  versiones en alta resolución con el mismo nombre.
+- **Proyectos:** se muestran las piezas de presentación del diseñador tal cual (`publicacion-rebranding/proyectos/`),
+  completas y sin recortes, con su logo, antes y después, título y claves. El sitio solo añade el número y el
+  nombre del proyecto debajo de cada pieza.
+- Como el texto de cada pieza va dentro de la imagen, su texto alternativo lo repite completo (título, descripción
+  y claves) para lectores de pantalla y buscadores.
+- Las piezas miden 1170–1254 px de ancho. Si el diseñador las exporta a 2400 px con el mismo nombre, se ven más
+  nítidas en pantallas retina sin tocar el código (regenera las variantes con los comandos de abajo).
 
 ### Añadir un proyecto
 
-Cada proyecto es un bloque `<article class="project">` independiente dentro de `#js-projects`.
+Los proyectos forman un carrusel: cada uno es un `<figure class="project">` dentro de `#js-projects`.
+El contador («01 / 03») y las flechas se ajustan solos al número de piezas.
 
-1. **Fotos.** Necesitas un «después» y un «antes» con el mismo encuadre aproximado. Nómbralas
-   `proyecto-NN-slug-despues.jpg` y `proyecto-NN-slug-antes.jpg` (por ejemplo `proyecto-04-cocina-…`), cópialas en
-   `assets/images/portfolio/` y genera las variantes (en macOS, `cwebp` vía Homebrew):
+1. **Pieza.** Pide al diseñador la pieza de presentación del proyecto (mismo formato que las actuales).
+   Nómbrala `proyecto-NN-slug.jpg` (por ejemplo `proyecto-04-cocina.jpg`), cópiala en `assets/images/portfolio/`
+   y genera las variantes (en macOS, `cwebp` vía Homebrew):
    ```bash
-   for f in proyecto-NN-slug-despues proyecto-NN-slug-antes; do
-     cwebp -q 80 -m 6 -metadata none "$f.jpg" -o "$f.webp"
-     cwebp -q 80 -m 6 -metadata none -resize 400 0 "$f.jpg" -o "$f-400.webp"
-     sips --resampleWidth 400 "$f.jpg" --out "$f-400.jpg"
+   f=proyecto-NN-slug
+   cwebp -q 82 -m 6 -metadata none "$f.jpg" -o "$f.webp"
+   for w in 800 480; do
+     cwebp -q 82 -m 6 -metadata none -resize $w 0 "$f.jpg" -o "$f-$w.webp"
+     sips --resampleWidth $w "$f.jpg" --out "$f-$w.jpg"
    done
    ```
-   Formato recomendado: vertical 3:4 para proyectos normales; apaisado para el destacado.
-2. **Bloque.** En `index.html`, copia el bloque de `PROYECTO 02` completo y cambia:
-   - `id="proyecto-NN"`, el número de `.project__index` y el `aria-label` del conmutador;
-   - `data-category` (por ejemplo `Interiorismo` o `Arquitectura`): alimenta el filtro;
-   - las rutas, `width`/`height` (medidas reales) y los dos textos alternativos (antes y después);
-   - título, tipo, descripción y la lista de claves (`.project__features`).
-3. **Destacado.** Para que un proyecto ocupe todo el ancho, añade `project--featured` a su `<article>`
-   (conviene uno solo). El orden en el HTML es el orden en pantalla.
-4. **Filtro.** Aparece solo cuando hay al menos `CONFIG.projectFilterMin` proyectos (hoy, 4) y dos categorías.
+2. **Bloque.** En `index.html`, copia el bloque `PROYECTO 02` completo (`<figure class="project">…</figure>`)
+   y cambia `id="proyecto-NN"`, las rutas y el ancho real en `srcset`, `width`/`height` (medidas reales de la pieza),
+   el texto alternativo (con el texto que lleva la pieza) y el número y nombre de `.project__caption`.
+3. **Orden.** El orden en el HTML es el orden del carrusel; el primero es el que se ve al abrir la página.
 
-No enlaces fotos que todavía no existen.
+No enlaces imágenes que todavía no existen.
 
 ## Marca aplicada
 
@@ -132,8 +131,9 @@ No enlaces fotos que todavía no existen.
   El latón solo es texto sobre carbón (6,6 : 1); sobre claro solo aparece como detalle (cuadrado, filete).
   Sin degradados ni sombras.
 - Tipografía: display 44–72 px Light, H2 32/40 Light, texto 17/28 Light, etiquetas 12 px Medium en mayúsculas con 0,3 em.
-- Retícula de 12 columnas, contenedor de 1200 px y separación de 24 px. Sin esquinas redondeadas
-  (tampoco en el conmutador «Antes / Después» ni en el tirador del captcha).
+- Retícula de 12 columnas, contenedor de 1200 px y separación de 24 px. Sin esquinas redondeadas en los
+  elementos del sitio (flechas del carrusel, botones, tirador del captcha). Las piezas de proyecto se respetan
+  tal cual las diseñó el diseñador.
 - Patrón de pórticos: solo en la franja del pie (`portico-franja_laton.svg`).
 
 ## Animaciones
@@ -143,13 +143,14 @@ Todas respetan `prefers-reduced-motion`: con movimiento reducido, el contenido a
 - Entrada del hero: el título sube línea a línea, el filete de latón se dibuja y el resto aparece en cascada.
 - Aparición al hacer scroll (`reveal`, `reveal-up`, `reveal-left`, `reveal-right`),
   además de `reveal-media` (cortina en fotos) y `reveal-wipe` (barrido de la franja de pórticos).
-- Proyectos: fundido entre «Después» y «Antes» y acercamiento suave de la foto al pasar el cursor.
+- Proyectos: carrusel con desplazamiento suave, encaje pieza a pieza (también al deslizar con el dedo o con
+  las flechas del teclado) y cortina de entrada en cada pieza.
 - Filetes de latón en los valores y conectores del proceso que se dibujan al aparecer.
 - Botones con relleno que sube desde la base, subrayado de latón en la navegación y sección activa marcada al hacer scroll.
 - Menú móvil: panel lateral con velo carbón al 50 % y enlaces escalonados.
 
 Si no hay JavaScript, nada queda oculto: las animaciones de aparición solo actúan cuando `<html>` tiene la clase `js`,
-y cada proyecto muestra su «después» (el conmutador solo aparece con JavaScript).
+y el carrusel se puede deslizar igual (las flechas y el contador solo aparecen con JavaScript).
 
 ## Publicación
 
@@ -161,8 +162,7 @@ Lighthouse no puede medirlas con el servidor local.
 - **Formspree**: envío de prueba con el formulario nuevo (`xqppoavv`) y desactivar el viejo `'mrevpogj'` (ver "Formulario").
 - **Manual de marca** (fuera del sitio): cambiar `iturastudio.com` por `itura.studio` en las págs. 28, 29, 31, 33, 36, 40 y 44.
 - **Usuario de Instagram** `@itura.studio` sin confirmar (enlace en contacto y en el menú móvil).
-- **Proyectos**: ciudad y año de los tres. Los dos baños se llaman igual en sus piezas («Baño principal»):
-  la frase descriptiva de cada uno sale de lo que se ve en la foto y conviene confirmarla.
-- **Fotos en alta resolución** de los proyectos y de la arquitecta.
+- **Proyectos**: ciudad y año de los tres, si se quieren añadir al pie de cada pieza.
+- **Piezas y fotos en alta resolución** (2400 px) de los proyectos y de la arquitecta.
 - **Presentación de la arquitecta**: los dos párrafos vienen del texto del sitio anterior, con el nombre actualizado.
 - **Textos del proceso**: las frases de cada paso son ejemplos de tono del manual (pág. 11); falta confirmarlas.

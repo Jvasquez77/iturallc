@@ -1,162 +1,52 @@
 /* ══════════════════════════════════════════════════════════════
    iTura studio — Component: Proyectos
-   Módulo repetible: cada proyecto es un <article class="project">
-   con su antes / después. .project--featured ocupa todo el ancho.
+   Carrusel de las piezas de presentación del diseñador, tal cual.
+   Cada proyecto es un <figure class="project"> dentro de la pista;
+   la pieza se muestra completa, sin recortes. La primera se alinea
+   con la retícula y la siguiente asoma por la derecha.
    Plantilla para añadir proyectos: README.md → «Añadir un proyecto».
    ══════════════════════════════════════════════════════════════ */
 
 .projects {
+  /* Sangría de la pista = margen de la retícula (contenedor de 1200 px) */
+  --track-inset: max(var(--page-margin), calc((100% - var(--container)) / 2));
   padding-bottom: var(--section-y);
 }
 
-/* ── Filtro (solo aparece con CONFIG.projectFilterMin proyectos) ── */
-.projects__filter {
+/* ── Pista ───────────────────────────────────────────────────── */
+.projects__track {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-6);
-  margin-bottom: var(--sp-10);
+  align-items: flex-start;
+  gap: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-inline: var(--track-inset);
+  scroll-padding-inline: var(--track-inset);
+  scrollbar-width: none;
 }
-.projects__filter[hidden] { display: none; }
-.projects__filter-btn {
-  padding-block: var(--sp-2);
-  border-bottom: 1px solid transparent;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  transition: color var(--t-base), border-color var(--t-base);
-}
-.projects__filter-btn[aria-pressed="true"] {
-  color: var(--fg);
-  border-bottom-color: var(--color-laton);
-}
-@media (hover: hover) {
-  .projects__filter-btn:hover { color: var(--fg); }
-}
+.projects__track::-webkit-scrollbar { display: none; }
+.projects__track:focus-visible { outline-offset: -2px; }
 
-/* ── Rejilla ─────────────────────────────────────────────────── */
-.projects__grid {
-  display: grid;
-  gap: var(--sp-16) var(--gutter);
-}
-
+/* ── Pieza ───────────────────────────────────────────────────── */
 .project {
-  display: flex;
-  flex-direction: column;
+  flex: 0 0 auto;
+  width: min(720px, 86%);
+  margin: 0;
+  scroll-snap-align: start;
   scroll-margin-top: calc(var(--nav-h) + var(--sp-6));
 }
-.project[hidden] { display: none; }
-
-/* ── Antes / después ─────────────────────────────────────────── */
-.project__media {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-}
-.project--featured .project__media { aspect-ratio: 4 / 3; }
-
-.compare__layer {
-  position: absolute;
-  inset: 0;
-}
-.compare__layer img {
+.project picture { overflow: hidden; }
+.project img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 1.2s var(--ease-out);
-}
-@media (hover: hover) {
-  .project:hover .compare__layer img { transform: scale(1.03); }
+  height: auto;
 }
 
-/* El primer proyecto se ve al abrir la página (es el elemento LCP):
-   entra con CSS al cargar, sin esperar al IntersectionObserver. */
-.js .projects__grid > .project:first-child {
-  opacity: 1;
-  transform: none;
-}
-.js .projects__grid > .project:first-child .project__media > picture {
-  clip-path: none;
-  transform: none;
-}
-.projects__grid > .project:first-child .compare__layer--after {
-  animation: projectIn 1.4s var(--ease-out) both;
-}
-@keyframes projectIn {
-  from { opacity: 0.001; transform: scale(1.06); }
-  to   { opacity: 1;     transform: none; }
-}
-
-/* «Antes» queda encima y aparece por fundido */
-.compare__layer--before {
-  opacity: 0;
-  transition: opacity 0.6s var(--ease-out);
-}
-.js .reveal-media > .compare__layer--before {
-  transition:
-    clip-path 1.3s var(--ease-in-out),
-    transform 1.8s var(--ease-out),
-    opacity   0.6s var(--ease-out);
-}
-.compare[data-state="before"] .compare__layer--before { opacity: 1; }
-
-/* Conmutador: etiqueta cuadrada en carbón (sin JS no se muestra) */
-.compare__switch {
-  position: absolute;
-  inset-inline-start: var(--sp-4);
-  inset-block-end: var(--sp-4);
-  z-index: 2;
-  display: none;
-  background-color: var(--color-carbon);
-}
-.js .compare__switch { display: flex; }
-.compare__btn {
-  padding: var(--sp-3) var(--sp-4);
-  border-bottom: 1px solid transparent;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  line-height: 1;
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--color-piedra-clara);
-  transition: color var(--t-base), border-color var(--t-base);
-}
-.compare__btn[aria-pressed="true"] {
-  color: var(--color-marfil);
-  border-bottom-color: var(--color-laton);
-}
-.compare__btn:focus-visible {
-  outline: 2px solid var(--color-laton);
-  outline-offset: -2px;
-}
-@media (hover: hover) {
-  .compare__btn:hover { color: var(--color-marfil); }
-}
-
-/* ── Ficha ───────────────────────────────────────────────────── */
-.project__body { padding-top: var(--sp-6); }
-
-.project__heading {
+.project__caption {
   display: flex;
   align-items: baseline;
-  gap: var(--sp-5);
-}
-.project__index {
-  flex: none;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-label);
-  color: var(--color-laton);   /* latón sobre carbón: 6,6 : 1 */
-}
-.project__title {
-  font-size: var(--fs-h3);
-  line-height: 1.3;
-  font-weight: var(--fw-light);
-  color: var(--fg);
-}
-.project__type {
-  margin-top: var(--sp-2);
+  gap: var(--sp-4);
+  padding-top: var(--sp-5);
   font-size: var(--fs-label);
   font-weight: var(--fw-medium);
   line-height: 1.5;
@@ -164,32 +54,62 @@
   text-transform: uppercase;
   color: var(--fg-muted);
 }
+.project__index { color: var(--color-laton); }   /* latón sobre carbón: 6,6 : 1 */
 
-.project__detail { margin-top: var(--sp-5); }
-.project__desc {
-  max-width: 52ch;
+/* La primera pieza se ve al abrir la página (es el elemento LCP):
+   entra con CSS al cargar, sin esperar al IntersectionObserver. */
+.js .projects__track > .project:first-child > picture {
+  clip-path: none;
+  transform: none;
+  animation: projectIn 1.4s var(--ease-out) both;
+}
+@keyframes projectIn {
+  from { opacity: 0.001; transform: scale(1.04); }
+  to   { opacity: 1;     transform: none; }
+}
+
+/* ── Controles (solo con JS) ─────────────────────────────────── */
+.projects__controls {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  margin-top: var(--sp-8);
+}
+.js .projects__controls { display: flex; }
+.js .projects__controls[hidden] { display: none; }
+
+.projects__counter {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-label);
+  font-variant-numeric: tabular-nums;
   color: var(--fg-muted);
 }
-.project__desc + .project__features { margin-top: var(--sp-5); }
+.projects__counter #js-project-current { color: var(--fg); }
 
-.project__features {
+.projects__arrows {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-6);
-  font-size: var(--fs-small);
-  color: var(--fg);
-}
-.project__features li {
-  display: flex;
-  align-items: center;
   gap: var(--sp-3);
 }
-.project__features li::before {
-  content: '';
-  flex: none;
-  width: 4px;
-  height: 4px;
-  background-color: var(--color-laton);
+.projects__arrow {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--fg);
+  color: var(--fg);
+  transition: background-color var(--t-base), color var(--t-base), opacity var(--t-base);
+}
+.projects__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+@media (hover: hover) {
+  .projects__arrow:not(:disabled):hover {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
 }
 
 /* ── Cierre de la sección ────────────────────────────────────── */
@@ -198,7 +118,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--sp-6);
-  margin-top: var(--sp-20);
+  margin-top: var(--sp-16);
   padding-top: var(--sp-10);
   border-top: 1px solid var(--line);
 }
@@ -208,27 +128,10 @@
   color: var(--fg);
 }
 
-/* ── Responsive ──────────────────────────────────────────────── */
 @media (min-width: 768px) {
-  .projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project--featured { grid-column: 1 / -1; }
-  .project--featured .project__media { aspect-ratio: 16 / 7; }
-
   .projects__cta {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
   }
-}
-
-@media (min-width: 1024px) {
-  /* Ficha del destacado a dos columnas, alineada a la retícula */
-  .project--featured .project__body {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-    column-gap: var(--gutter);
-    padding-top: var(--sp-8);
-  }
-  .project--featured .project__heading { grid-column: 1 / span 5; }
-  .project--featured .project__detail  { grid-column: 7 / -1; margin-top: 0; }
 }
