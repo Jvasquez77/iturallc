@@ -16,10 +16,10 @@ el manifest y las rutas se comportan igual que en producción.
 
 ## Estructura de la página
 
-La línea gráfica sigue las piezas de lanzamiento en redes: fondos carbón, etiqueta en latón con contador
-(«01 / 06»), titulares Jost Light con un filete corto de latón y la franja de pórticos como cierre.
+La línea gráfica sigue las piezas de lanzamiento en redes: fondos carbón, etiqueta en latón sobre un filete,
+titulares Jost Light con un filete corto de latón y la franja de pórticos como cierre.
 
-| # | Sección | ID | Fondo |
+| Orden | Sección | ID | Fondo |
 |---|---|---|---|
 | — | Hero (apertura tipográfica que da paso a los proyectos) | `#hero` | carbón |
 | 01 | Proyectos realizados (foco central) | `#portafolio` | carbón |

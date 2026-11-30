@@ -146,8 +146,7 @@ h1, h2, h3, h4 {
 }
 
 /* ── Cabecera de sección ─────────────────────────────────────────
-   Igual que las piezas de redes: etiqueta a la izquierda y
-   contador «01 / 06» a la derecha, sobre un filete. */
+   Etiqueta en latón sobre un filete, como en las piezas de redes. */
 .section-head {
   display: flex;
   align-items: center;
@@ -161,14 +160,6 @@ h1, h2, h3, h4 {
   .section-head { margin-bottom: var(--sp-12); }
 }
 .section-head .label { margin-bottom: 0; }
-.section-head__count {
-  flex: none;
-  font-size: var(--fs-label);
-  font-weight: var(--fw-medium);
-  letter-spacing: var(--ls-label);
-  font-variant-numeric: tabular-nums;
-  color: var(--fg-muted);
-}
 
 /* ── Titulares y texto ───────────────────────────────────────── */
 .section-title {
